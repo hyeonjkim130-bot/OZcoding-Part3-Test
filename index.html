@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>위드 캘린더 (With Calendar)</title>
+  <!-- Google Fonts: Outfit for titles, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <!-- 외부에 분리된 CSS 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <!-- 앱 전체를 감싸는 컨테이너: 모바일 뷰에 맞춘 레이아웃 제어 -->
+  <div class="app-container">
+    
+    <!-- 1. 상단 히어로 영역: 가족 현재 상태 -->
+    <header id="family-status" class="header">
+      <h2 class="header__title">지금 우리가족은</h2>
+      <div id="family-energy-list" class="family-list">
+        <!-- JS에 의해 동적으로 생성됨 -->
+      </div>
+    </header>
+
+    <!-- 2. 메인 콘텐츠 영역 -->
+    <main class="main-content">
+      
+      <!-- 오늘 일정 섹션만 남김 -->
+      <section class="schedule-card card">
+        <h2 class="schedule-card__title">오늘 일정</h2>
+        
+        <!-- 나의 일정 -->
+        <div class="schedule-group">
+          <h3 class="schedule-group__subtitle">나의 일정</h3>
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <div class="schedule-item__marker schedule-item__marker--1"></div>
+              <div class="schedule-item__info">
+                <span class="schedule-item__time"><span class="schedule-item__person">나</span> 10:00</span>
+                <span class="schedule-item__desc">팀 미팅</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 가족 일정 -->
+        <div class="schedule-group">
+          <h3 class="schedule-group__subtitle">가족 일정</h3>
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <div class="schedule-item__marker schedule-item__marker--2"></div>
+              <div class="schedule-item__info">
+                <span class="schedule-item__time"><span class="schedule-item__person">남편</span> 14:00</span>
+                <span class="schedule-item__desc">아이 병원</span>
+              </div>
+            </li>
+            <li class="schedule-item">
+              <div class="schedule-item__marker schedule-item__marker--3"></div>
+              <div class="schedule-item__info">
+                <span class="schedule-item__time"><span class="schedule-item__person">가족</span> 19:00</span>
+                <span class="schedule-item__desc">가족 저녁 외식</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+      
+    </main>
+
+    <!-- 3. 하단 네비게이션: Fixed/Absolute 포지셔닝으로 맨 아래 위치 -->
+    <nav class="bottom-nav">
+      <ul class="bottom-nav__list">
+        <!-- 현재 위치한 탭에 --active modifier 적용 -->
+        <li class="bottom-nav__item bottom-nav__item--active">
+          <a href="index.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">🏠</span>
+            <span class="bottom-nav__text">홈</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="calendar.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">📅</span>
+            <span class="bottom-nav__text">캘린더</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="timeline.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">📖</span>
+            <span class="bottom-nav__text">연보</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="my.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">👤</span>
+            <span class="bottom-nav__text">MY</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+  </div>
+
+  <!-- 토글 및 애니메이션 로직을 담당하는 JS 연결 -->
+  <script src="script.js"></script>
+
+  <!-- 나의 상태 수정 모달 (바텀 시트) -->
+  <div id="bottomSheetOverlay" class="bottom-sheet-overlay"></div>
+  <div id="eventBottomSheet" class="bottom-sheet">
+    <div class="bottom-sheet__header">
+      <h3 class="bottom-sheet__title">나의 상태 수정</h3>
+      <button id="closeSheetBtn" class="bottom-sheet__close">X</button>
+    </div>
+    
+    <div class="status-edit-content">
+      <!-- 좌측: 상태 및 메시지 정보 -->
+      <div class="status-edit-left">
+        <div class="status-selection">
+          <div class="status-bubble" id="modal-status-text">공부중</div>
+          <div class="status-chips-modal">
+            <button class="modal-chip" onclick="updateStatus(1, '학교')">학교</button>
+            <button class="modal-chip" onclick="updateStatus(1, '학원')">학원</button>
+            <button class="modal-chip" onclick="updateStatus(1, '운전중')">운전중</button>
+            <button class="modal-chip" onclick="updateStatus(1, '도서관')">도서관</button>
+            <button class="modal-chip" onclick="updateStatus(1, '식사중')">식사중</button>
+          </div>
+        </div>
+        <div class="profile-info">
+          <!-- 이모티콘을 클릭하면 피커가 열리도록 id와 onclick 추가 -->
+          <div class="profile-avatar" id="modal-profile-avatar" onclick="toggleEmojiPicker()">🙂</div>
+          <div class="profile-name">나</div>
+          
+          <!-- 이모지 피커 그리드 -->
+          <div id="emoji-picker" class="emoji-picker-modal" style="display: none;">
+            <!-- JS에서 채워짐 -->
+          </div>
+        </div>
+        <div class="message-search-bar">
+          <span class="search-icon">✏️</span>
+          <input type="text" id="modal-message-input" class="message-input" value="과제 하는중" oninput="updateMessage(1, this.value)">
+          <button class="clear-btn" onclick="document.getElementById('modal-message-input').value=''; updateMessage(1, '')">x</button>
+        </div>
+      </div>
+
+      <!-- 우측: 대형 에너지 슬라이더 -->
+      <div class="status-edit-right">
+        <div class="large-energy-container">
+          <input type="range" id="modal-energy-slider" class="large-energy-slider" min="0" max="100" value="70" orient="vertical" oninput="updateEnergy(1, parseInt(this.value)); updateModalUI(this.value);">
+          <div class="large-energy-track">
+            <div id="modal-energy-fill" class="large-energy-fill" style="height: 70%;"></div>
+            <!-- 에너지바 위의 이모티콘 -->
+            <div id="modal-energy-emoji" class="large-energy-emoji" style="bottom: calc(70 * 1.8px)">🙂</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

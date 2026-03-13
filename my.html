@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>위드 캘린더 (With Calendar) - MY 설정</title>
+  <!-- 외부에 분리된 CSS 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 앱 전체를 감싸는 컨테이너 -->
+  <div class="app-container">
+    
+
+
+    <!-- 2. 메인 콘텐츠 (MY 페이지 프로필 및 설정 리스트) -->
+    <main class="main-content" style="padding-top: 24px;">
+      
+      <!-- A. 내 프로필 섹션 -->
+      <section class="profile-section">
+        <div class="profile-section__avatar">👩</div>
+        <h2 class="profile-section__name">김지현</h2>
+        <a href="#" class="profile-section__edit-link">프로필 수정 &rarr;</a>
+      </section>
+
+      <!-- B. 설정 메뉴 리스트 섹션 -->
+      <section class="settings-section">
+        <ul class="settings-list">
+          
+          <li class="settings-list__item">
+            <div class="settings-list__content">
+              <div class="settings-list__icon">👥</div>
+              <span class="settings-list__text">그룹 관리</span>
+            </div>
+            <span class="settings-list__arrow">&rsaquo;</span>
+          </li>
+          
+          <li class="settings-list__item">
+            <div class="settings-list__content">
+              <div class="settings-list__icon">🔔</div>
+              <span class="settings-list__text">알림 설정</span>
+            </div>
+            <span class="settings-list__arrow">&rsaquo;</span>
+          </li>
+          
+          <li class="settings-list__item">
+            <div class="settings-list__content">
+              <div class="settings-list__icon">🔒</div>
+              <span class="settings-list__text">개인정보 &middot; 보안</span>
+            </div>
+            <span class="settings-list__arrow">&rsaquo;</span>
+          </li>
+          
+          <li class="settings-list__item">
+            <div class="settings-list__content">
+              <div class="settings-list__icon">📋</div>
+              <span class="settings-list__text">공개 범위 기본값</span>
+            </div>
+            <span class="settings-list__arrow">&rsaquo;</span>
+          </li>
+          
+          <!-- Danger zone (로그아웃 / 탈퇴) -->
+          <li class="settings-list__item settings-list__item--danger">
+            <div class="settings-list__content">
+              <div class="settings-list__icon">🚪</div>
+              <span class="settings-list__text">로그아웃 &middot; 탈퇴</span>
+            </div>
+            <span class="settings-list__arrow">&rsaquo;</span>
+          </li>
+          
+        </ul>
+      </section>
+      
+    </main>
+
+    <!-- 3. 공통 하단 네비게이션: 이번엔 'MY(👤)' 탭 활성화 -->
+    <nav class="bottom-nav">
+      <ul class="bottom-nav__list">
+        <li class="bottom-nav__item">
+          <a href="index.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">🏠</span>
+            <span class="bottom-nav__text">홈</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="calendar.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">📅</span>
+            <span class="bottom-nav__text">캘린더</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="timeline.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">✨</span>
+            <span class="bottom-nav__text">연보</span>
+          </a>
+        </li>
+        <!-- 활성화된 MY 탭 -->
+        <li class="bottom-nav__item bottom-nav__item--active">
+          <a href="my.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">👤</span>
+            <span class="bottom-nav__text">MY</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+  </div>
+
+  <!-- 토글 및 애니메이션 로직을 담당하는 JS 연결 -->
+  <script src="script.js"></script>
+</body>
+</html>

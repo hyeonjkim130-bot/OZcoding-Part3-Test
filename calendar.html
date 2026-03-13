@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>위드 캘린더 (With Calendar) - 캘린더</title>
+  <!-- 외부에 분리된 CSS 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 앱 전체를 감싸는 컨테이너 -->
+  <div class="app-container">
+    
+    <!-- 1. 상단 히어로 영역: 가족 현재 상태 (홈과 동일한 스타일) -->
+    <header id="family-status" class="header" style="padding: 20px 20px 0; position: relative;">
+      <div id="family-status-btn" class="header__title" style="margin-bottom: 12px; font-size: 11px; padding: 6px 16px; cursor: pointer;" onclick="toggleFamilyStatusPopup()">지금 우리가족은</div>
+      
+      <!-- 가족 상태 팝업 (말풍선 형태) -->
+      <div id="family-status-overlay" class="family-status-overlay" onclick="toggleFamilyStatusPopup()"></div>
+      <div id="family-status-popup" class="family-status-popup">
+        <div id="family-energy-list" class="family-list">
+          <!-- JS에 의해 동적으로 생성됨 -->
+        </div>
+      </div>
+    </header>
+
+
+    <!-- 2. 캘린더 메인 콘텐츠 영역 -->
+
+    <main class="main-content" style="padding-top: 24px;">
+      
+      <section class="filter-section">
+        <div class="filter-chip-list">
+          <button class="filter-chip filter-chip--active" data-person="me">나만보기</button>
+          <button class="filter-chip" data-person="husband">남편</button>
+          <button class="filter-chip" data-person="son">아들</button>
+          <button class="filter-chip" data-person="daughter">딸</button>
+        </div>
+      </section>
+
+
+
+      <!-- B. 월간 캘린더 -->
+      <section class="calendar card">
+        <div class="calendar__header">
+          <button class="calendar__nav-btn">&lt;</button>
+          <h2 class="calendar__title">2025년 8월</h2>
+          <button class="calendar__nav-btn">&gt;</button>
+        </div>
+        
+        <!-- Grid Layout으로 7열 배치 -->
+        <div class="calendar__grid">
+          <!-- 요일 (와이어프레임 기준 6열: 일~금) -->
+          <div class="calendar__day">일</div>
+          <div class="calendar__day">월</div>
+          <div class="calendar__day">화</div>
+          <div class="calendar__day">수</div>
+          <div class="calendar__day">목</div>
+          <div class="calendar__day">금</div>
+
+          
+          <!-- 날짜 빈 칸 -->
+          <div class="calendar__date calendar__date--empty"></div>
+          <div class="calendar__date calendar__date--empty"></div>
+          <div class="calendar__date calendar__date--empty"></div>
+          <div class="calendar__date calendar__date--empty"></div>
+          <div class="calendar__date calendar__date--empty"></div>
+          
+          <div class="calendar__date">1</div>
+          <div class="calendar__date">2<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--3"></div></div></div>
+
+          <div class="calendar__date">3</div>
+          <div class="calendar__date">4</div>
+          <div class="calendar__date">5</div>
+          <div class="calendar__date">6<div class="calendar__markers"><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div></div></div>
+
+
+          <div class="calendar__date">7</div>
+          <div class="calendar__date">8</div>
+          <div class="calendar__date">9<div class="calendar__marker calendar__marker--1"></div></div>
+          <div class="calendar__date">10<div class="calendar__marker calendar__marker--1"></div></div>
+          <div class="calendar__date">11</div>
+          <div class="calendar__date">12</div>
+          <div class="calendar__date">13</div>
+          <div class="calendar__date">14</div>
+          <div class="calendar__date">15<div class="calendar__marker calendar__marker--2"></div></div>
+          <div class="calendar__date">16</div>
+          <!-- 선택된 날짜 -->
+          <div class="calendar__date calendar__date--active">
+            <span class="calendar__date-text">17</span>
+            <div class="calendar__markers">
+              <div class="calendar__marker calendar__marker--3"></div>
+            </div>
+          </div>
+          <div class="calendar__date">18</div>
+          <div class="calendar__date">19<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+          <div class="calendar__date">20<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+          <div class="calendar__date">21<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+          <div class="calendar__date">22<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+          <div class="calendar__date">23<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+          <div class="calendar__date">24<div class="calendar__markers"><div class="calendar__marker calendar__marker--1"></div><div class="calendar__marker calendar__marker--2"></div><div class="calendar__marker calendar__marker--3"></div><div class="calendar__marker calendar__marker--4"></div></div></div>
+
+
+          <div class="calendar__date">25</div>
+          <div class="calendar__date">26</div>
+          <div class="calendar__date">27</div>
+          <div class="calendar__date">28</div>
+          <div class="calendar__date">29</div>
+          <div class="calendar__date">30</div>
+          <div class="calendar__date">31</div>
+
+        </div>
+        
+
+      </section>
+
+      <!-- C. 일간 상세 리스트 (가족별 카드 그룹화) -->
+      <section class="daily-detail">
+        <div class="daily-detail__header" style="display: flex; justify-content: space-between; align-items: center; background: #FAF3F0; padding: 12px 20px; border-radius: 12px; margin-bottom: 20px;">
+          <h3 class="daily-detail__title" style="margin: 0; font-size: 18px;">8월 19일 목</h3>
+          <button class="add-detail-btn" id="addEventBtn" style="width: 36px; height: 36px; background: #D9B8B0; border: none; border-radius: 4px; color: #1C1C1E; font-size: 20px; cursor: pointer;">+</button>
+
+        </div>
+        
+        <div id="daily-detail-list">
+          <!-- 나 카드 -->
+          <div class="daily-person-card" data-person="me" style="background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);">
+            <div style="font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="width: 24px; height: 24px; background: #B8E986; border-radius: 6px; display: inline-block;"></span>
+              나
+            </div>
+            <ul style="list-style: none;">
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">10:00</span>
+                  <span style="font-weight: 600;">전시회 관람</span>
+                </div>
+                <div>완료 😃</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">14:30</span>
+                  <span style="font-weight: 600;">헬스장</span>
+                </div>
+                <div>완료 😃</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 남편 카드 -->
+          <div class="daily-person-card" data-person="husband" style="background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);">
+            <div style="font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="width: 24px; height: 24px; background: #FFB6C8; border-radius: 6px; display: inline-block;"></span>
+              남편
+            </div>
+            <ul style="list-style: none;">
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">09:00</span>
+                  <span style="font-weight: 600;">오전 회의</span>
+                </div>
+                <div>완료 😃</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 아들 카드 -->
+          <div class="daily-person-card" data-person="son" style="background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);">
+            <div style="font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="width: 24px; height: 24px; background: #FFE58F; border-radius: 6px; display: inline-block;"></span>
+              아들
+            </div>
+            <ul style="list-style: none;">
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">08:30</span>
+                  <span style="font-weight: 600;">등교</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">13:00</span>
+                  <span style="font-weight: 600;">급식 시간</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">15:30</span>
+                  <span style="font-weight: 600;">방과후 수학</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">17:00</span>
+                  <span style="font-weight: 600;">축구 교실</span>
+                </div>
+                <div>진행중 ⚽</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">18:30</span>
+                  <span style="font-weight: 600;">귀가 및 씻기</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">19:30</span>
+                  <span style="font-weight: 600;">숙제 타임</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">20:30</span>
+                  <span style="font-weight: 600;">독서하기</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">21:30</span>
+                  <span style="font-weight: 600;">일기 쓰기</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">22:00</span>
+                  <span style="font-weight: 600;">꿈나라로</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">자유</span>
+                  <span style="font-weight: 600;">내일 준비물 챙기기</span>
+                </div>
+                <div>-</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 딸 카드 -->
+          <div class="daily-person-card" data-person="daughter" style="background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);">
+            <div style="font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="width: 24px; height: 24px; background: #AEE3FF; border-radius: 6px; display: inline-block;"></span>
+              딸
+            </div>
+            <ul style="list-style: none;">
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">08:40</span>
+                  <span style="font-weight: 600;">유치원 가기</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">10:30</span>
+                  <span style="font-weight: 600;">그림 그리기 활동</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">12:00</span>
+                  <span style="font-weight: 600;">점심 및 낮잠</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">15:00</span>
+                  <span style="font-weight: 600;">영어 동화 수업</span>
+                </div>
+                <div>완료</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">16:30</span>
+                  <span style="font-weight: 600;">놀이터 모험</span>
+                </div>
+                <div>완료 🛝</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">18:00</span>
+                  <span style="font-weight: 600;">간식 시간</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">19:00</span>
+                  <span style="font-weight: 600;">인형 놀이</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">20:00</span>
+                  <span style="font-weight: 600;">동화책 읽기</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F2F2F7;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">21:00</span>
+                  <span style="font-weight: 600;">치카치카</span>
+                </div>
+                <div>-</div>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                <div style="display: flex; gap: 12px;">
+                  <span style="color: #8E8E93;">21:30</span>
+                  <span style="font-weight: 600;">코~ 잠자기</span>
+                </div>
+                <div>-</div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+
+
+      
+    </main>
+
+
+
+    <!-- 4. 새 일정 추가 패널 (Bottom Sheet / Modal) -->
+    <!-- 오버레이: 배경 어둡게 -->
+    <div class="bottom-sheet-overlay" id="bottomSheetOverlay"></div>
+    
+    <!-- 바텀 시트 본체 -->
+    <aside class="bottom-sheet" id="eventBottomSheet">
+      <div class="bottom-sheet__header">
+        <h2 class="bottom-sheet__title">나의 일정추가</h2>
+
+        <button class="bottom-sheet__close" id="closeSheetBtn" aria-label="닫기">&times;</button>
+      </div>
+      
+      <div class="bottom-sheet__body">
+        <!-- 1️⃣ 일정 제목 / 시간 / 장소 입력 그룹 -->
+        <div class="event-input-group">
+          <input 
+            type="text" 
+            id="event-title" 
+            class="primary-input" 
+            placeholder="일정 제목 입력">
+          
+          <div class="secondary-inputs">
+            <div class="input-with-icon">
+              <span class="input-icon">🕒</span>
+              <input 
+                type="time" 
+                id="event-time" 
+                class="secondary-input" 
+                placeholder="시간 선택">
+            </div>
+            <div class="input-with-icon">
+              <span class="input-icon">📍</span>
+              <input 
+                type="text" 
+                id="event-location" 
+                class="secondary-input" 
+                placeholder="장소 추가">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3️⃣ 함께하기 기능 추가 -->
+        <div class="event-participants">
+          <h3 class="participants-title">함께하기</h3>
+          
+          <div class="family-select">
+            <button class="family-chip" data-name="남편">남편</button>
+            <button class="family-chip" data-name="첫째">첫째</button>
+            <button class="family-chip" data-name="둘째">둘째</button>
+          </div>
+
+          <div class="custom-participant-input">
+            <input 
+              type="text" 
+              id="custom-participant" 
+              placeholder="친구 이름 직접 입력">
+            <button id="add-participant-btn">추가</button>
+          </div>
+
+          <!-- 6️⃣ 참가자 표시 UI -->
+          <div id="selected-participants" class="selected-participants-list">
+            <!-- 참가자 칩들이 여기에 추가됨 -->
+          </div>
+        </div>
+
+        <!-- 9️⃣ 공개 설정 (기존 레이아웃 유지하며 스타일 조정) -->
+        <div class="form-section visibility-section">
+          <h4 class="form-section__title">공개 설정</h4>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="visibility" class="radio-input">
+              <span class="radio-custom"></span>
+              나만 보기
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="visibility" class="radio-input" checked>
+              <span class="radio-custom"></span>
+              공유하기
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bottom-sheet__footer">
+        <button class="btn-primary" id="saveEventBtn">저장</button>
+      </div>
+
+    </aside>
+
+    <!-- 공통 하단 네비게이션: 이번엔 '캘린더' 탭 활성화 -->
+    <nav class="bottom-nav">
+      <ul class="bottom-nav__list">
+        <!-- 홈으로 돌아가는 탭 -->
+        <li class="bottom-nav__item">
+          <a href="index.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">🏠</span>
+            <span class="bottom-nav__text">홈</span>
+          </a>
+        </li>
+        <!-- 활성화된 캘린더 탭 -->
+        <li class="bottom-nav__item bottom-nav__item--active">
+          <span class="bottom-nav__icon">📅</span>
+          <span class="bottom-nav__text">캘린더</span>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="timeline.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">📖</span>
+            <span class="bottom-nav__text">연보</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="my.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">👤</span>
+            <span class="bottom-nav__text">MY</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+  </div>
+
+  <!-- 토글 로직을 담당하는 JS 연결 -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 캘린더 페이지용 초기화
+      if (typeof renderFamilyCards === 'function') {
+        renderFamilyCards();
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>위드 캘린더 (With Calendar) - 연보</title>
+  <!-- 외부에 분리된 CSS 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 연보 페이지 전용 테마 클래스 추가 -->
+  <div class="app-container timeline-page">
+    
+
+
+    <!-- 2. 메인 콘텐츠 영역 (감성 타임라인) -->
+    <main class="timeline-container" style="padding-top: 24px;">
+      
+      <!-- A. 타이틀 영역 -->
+      <h2 class="timeline-container__year">2025</h2>
+
+      <!-- B. 타임라인 리스트 -->
+      <section class="timeline">
+        
+        <!-- 아이템 1 (1월) -->
+        <article class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__month">1월</div>
+          <div class="timeline__content">
+            <p class="timeline__title">친구들과 포르투갈 여행 ✈️</p>
+            <div class="timeline__tags">
+              <span class="timeline__tag">황홀</span>
+              <span class="timeline__tag">충전됨</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 아이템 2 (2월) -->
+        <article class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__month">2월</div>
+          <div class="timeline__content">
+            <p class="timeline__title">남편 승진 축하 파티 🥂</p>
+            <div class="timeline__tags">
+              <span class="timeline__tag">감동</span>
+              <span class="timeline__tag">자랑스러움</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 아이템 3 (5월) -->
+        <article class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__month">5월</div>
+          <div class="timeline__content">
+            <p class="timeline__title">우리 가족 봄소풍 피크닉 🌸</p>
+            <div class="timeline__tags">
+              <span class="timeline__tag">행복</span>
+              <span class="timeline__tag">평화로움</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 아이템 4 (8월) -->
+        <article class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__month">8월</div>
+          <div class="timeline__content">
+            <p class="timeline__title">가족 외식 오마카세 🍣<br>(남편, 첫째와 함께)</p>
+            <div class="timeline__tags">
+              <span class="timeline__tag">뭉클</span>
+              <span class="timeline__tag">맛있음</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- C. 액션 버튼 영역 -->
+      <div class="timeline-actions">
+        <button class="timeline-btn">
+          <span>👥</span> 가족 공유
+        </button>
+        <button class="timeline-btn">
+          <span>🔒</span> 나만 보기
+        </button>
+        <button class="timeline-btn">
+          <span>🖼️</span> 저장
+        </button>
+      </div>
+      
+    </main>
+
+    <!-- 3. 공통 하단 네비게이션: 이번엔 '연보(✨)' 탭 활성화 -->
+    <nav class="bottom-nav">
+      <ul class="bottom-nav__list">
+        <li class="bottom-nav__item">
+          <a href="index.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">🏠</span>
+            <span class="bottom-nav__text">홈</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="calendar.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">📅</span>
+            <span class="bottom-nav__text">캘린더</span>
+          </a>
+        </li>
+        <!-- 활성화된 연보 탭 (반짝이는 별 아이콘) -->
+        <li class="bottom-nav__item bottom-nav__item--active">
+          <a href="timeline.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">✨</span>
+            <span class="bottom-nav__text">연보</span>
+          </a>
+        </li>
+        <li class="bottom-nav__item">
+          <a href="my.html" class="bottom-nav__link">
+            <span class="bottom-nav__icon">👤</span>
+            <span class="bottom-nav__text">MY</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+  </div>
+
+  <!-- 토글 및 애니메이션 로직을 담당하는 JS 연결 -->
+  <script src="script.js"></script>
+</body>
+</html>
